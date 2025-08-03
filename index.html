@@ -1,0 +1,117 @@
+<html>
+<head>
+<title>Languages You Know</title>
+<style>
+* {
+    font-size: 40px;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f0f8ff;
+    margin: 0;
+    padding-top: 50px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    width: 50%;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+input[type="checkbox"] {
+    width: 1.5em;
+    height: 1em;
+    margin: 0 10px;
+}
+
+input[type="submit"] {
+    padding: 10px 30px;
+    background-color: #007acc;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #005fa3;
+}
+
+h2#msg {
+    color: #222;
+    font-size: 35px;
+    margin-top: 40px;
+    background-color: #e0ffff;
+    display: inline-block;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 2px 2px 15px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+<h1>Language You Know</h1>
+
+<form onsubmit="show()">
+<input type="text" id="name" placeholder="Enter Name" />
+<br/><br/>
+<input type="checkbox" id="py" />Python
+<input type="checkbox" id="ja" checked />Java
+<input type="checkbox" id="js" />JavaScript
+<br/><br/>
+<input type="submit" />
+</form>
+
+<h2 id="msg"></h2>
+
+<script>
+function show()
+{
+	event.preventDefault();
+	let name = document.getElementById("name");
+	let py = document.getElementById("py");
+	let ja = document.getElementById("ja");
+	let js = document.getElementById("js");
+	let msg = document.getElementById("msg");
+
+	if(name.value === "")
+	{
+		alert("NAME can't be empty");
+		msg.innerHTML = "";
+		name.focus();
+		return;
+	}
+
+	if(!name.value.match(/^[A-Za-z ]+$/))
+	{
+		alert("NAME can only contain alphabets");
+		name.value = "";
+		msg.innerHTML = "";
+		name.focus();
+		return;
+	}
+
+	let language = "";
+	if(py.checked)
+		language = language + " Python";
+	if(ja.checked)
+		language = language + " Java";
+	if(js.checked)
+		language = language + " JavaScript";
+
+	if(language === "")
+		language = " None";
+
+	let ans = "Name = " + name.value + " | Languages = " + language;
+	msg.innerHTML = ans;
+}
+</script>
+
+</body>
+</html>
